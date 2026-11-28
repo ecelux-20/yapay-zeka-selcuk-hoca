@@ -1,0 +1,165 @@
+Merhaba, ben Selçuk Deveci. Bu eğitimde sıfırdan başlayıp kendi Pinecript sistemlerini üreten, ölçen ve yöneten bir yapay zeka sistemini birlikte
+0:088 saniyekuracağız. Bu sistemi ben yıllardır kullandığım, kendi kurallarımla kurdum.
+0:1212 saniyeŞimdi sizin de kurabilmeniz için adım adım anlatacağım. Eğitim 17 modülden oluşuyor. Önce kuralları, sonra kurulumu, veriyi ve pine stilini
+0:2020 saniyeöğreneceğiz. Ardından ölçüm, üretim, arama motoru, olay motoru ve ardışık setup'lara geçeceğiz. En sonda panel,
+0:2828 saniyedijital, ikiz ve işletme var. Büyük resim şu. En üstte veri var. Borsanın mumları salt okunur bir veri tabanında.
+0:3535 saniyeBu veriden 5 kol besleniyor. Kendi Pine arşivimiz, arama motoru, olay motoru, hareket örüntüsü ve dışarıdan gelen
+0:4242 saniyekodlar için ERG. Bunların hepsi tek bir ölçüm kuralıyla tartılıyor. Adı font 4. Sonuçlar yönetim paneline geliyor.
+0:5050 saniyePanelde iki düğme var. Onayla ve reddet.
+0:5353 saniyeReddederken sebebini yazarsınız. Sebep yapay zekaya ders olur. Arka planda nöbetçi 7 gün 24 saat çalışır. Denetim
+1:011 dakika 1 saniyesisteminin sağlığına bakar. Dijital ikizde kurallarımı her karara taşır. İki kuralı baştan söyleyeyim. Birincisi, karar insanda. Sistem öneri üretir.
+1:101 dakika 10 saniyeNeyin çalışacağına ben karar veririm. İkincisi, bu sistem emir göndermez.
+1:151 dakika 15 saniyeÖlçer, gösterir, fikir üretir. İşlem kararı ve sorumluluğu sizdedir. Her modülün sonunda bir kontrol listesi var.
+1:221 dakika 22 saniyeListedeki her madde çalışmadan bir sonraki modüle geçmeyin. Haydi başlayalım. İlk modülde sistemin kurallarını konuşacağız. Kod yazmadan
+1:301 dakika 30 saniyeönce sistemin neye göre karar verdiğini bilmemiz lazım. Bu modüldeki kuralların her biri sistemin bir yerinde koda dönüştü. Bir kuralı değiştirmek, birçok
+1:391 dakika 39 saniyedosyayı değiştirmek demek. Bu modülde beş konu var. Üç, bağımsız grup kuralı, dipten hedefe silsile, Repaint'in
+1:461 dakika 46 saniyeonaylanması, giriş zaman dilimi ve temassız giriş ile hedef alanı. tek sinyal işlem değildir. Bir sistem, bir
+1:531 dakika 53 saniyetetik ve en az ü onaydan oluşur. Bu onaylar en az üç farklı gruptan gelmeli.
+1:591 dakika 59 saniyeFiyat, hacim, zaman, üst zaman dilimi gibi. Aynı gruptan iki kaynak tek sayılır. Bir hareket katlar halinde
+2:052 dakika 5 saniyeoluşur. Dip, dipten kalkış, dip onayı, hareket yüzdesi, r'nin belirlenmesi ve hedef. Önceki kat doğrulanmadan sonraki
+2:142 dakika 14 saniyekatta sinyal yoktur. R yoksa hedef de yoktur. Taban geniştir, çok aday vardır. Tepe dardır, az ve seçilmiştir.
+2:232 dakika 23 saniyeBenim sistemimde repaint eden sistem en doğru sistemdir. Repaint kapatılmaz, onaylanır. Sinyalin dayandığı mumun ömrü
+2:312 dakika 31 saniyebir repaint penceresidir. Bu sürede sinyal birçok kez yanıp sönebilir. Mum kapanınca biri kesin gerçeğe dönüşür.
+2:372 dakika 37 saniyeDoğru yöntem o anı onaylamaktır. Repaint yapan bir sistemin en son hamlesini doğrulamak, o yönde olmak demektir. Bu
+2:442 dakika 44 saniyeyüzden kodda üç ayrı değişken var. Erken sinyal, onaylı sinyal ve iptal. Erken sinyal canlıdır. Onay nun kapandığında
+2:522 dakika 52 saniyeverilir. Kesinleşmeyen erken sinyal iptal olarak işaretlenir, silinmez. Onaylanan her işlem doğru işlemdir.
+2:592 dakika 59 saniyeÖnemli olan çıkış noktasıdır. Giriş zaman dilimi kesin kuraldır. Aslında 10 dk, 15 dk, 30 dk'lık girişler olarak
+3:083 dakika 8 saniyeöğretelim. Ancak en erken giriş önceliğimiz olsun. Kurulum üst dilimlerde aranabilir ama tetik ve giriş 10, 15 ya da 30 dakikalık mumadır.
+3:163 dakika 16 saniyeÖnceliğimiz en erken giriş yani 10 dakika. Son iki kural. Long girişte önceki mumun dibine dokunulmamış olmalı.
+3:243 dakika 24 saniyeBuna temassız giriş diyoruz ve her sistemin hedef alanı önceden bilinir.
+3:293 dakika 29 saniyeGünlük, haftalık, aylık openlar ve üst zaman diliminin en yüksek hacimli mumu. Bir sonraki modülde kuruluma geçiyoruz.
+3:363 dakika 36 saniyeBu modülde boş bir Windows bilgisayarı sistemin çalışacağı hale getiriyoruz.
+3:413 dakika 41 saniyeSonunda yerel yapay zeka modeli, veri tabanı ve proje iskeleti hazır olacak.
+3:463 dakika 46 saniyeÜç parça kuruyoruz. İki ayrı Python ortamı, yerel model için ollama ve mum verisi için Postgr SQL. Neden iki Python ortamı? Birincisi uygulama içindir.
+3:563 dakika 56 saniyePanel, üretim ve doğrulayıcı burada çalışır. Hafiftir. İkincisi hesap içindir. Veri okuma, ölçüm, arama ve
+4:034 dakika 3 saniyeolay motoru. Numba, pandas ve sypi gibi ağır paketler burada durur. Panel ağır işleri bu ortamda ayrı süreç olarak
+4:104 dakika 10 saniyeçalıştırır. Böylece donmaz. Yapay zeka tamamen yerel çalışır. Hiçbir veri internete gitmez. Onlamayı kurup üç
+4:184 dakika 18 saniyemodel indiriyoruz. Üretim için 14 milyarlık kod modeli, hızlı deneme için 7 milyarlık sürümü. ve benzerlik araması
+4:254 dakika 25 saniyeiçin bir embeding modeli. Veri tabanı olarak Postc SQL kullanıyoruz ve sistem bu veriyi yalnız okur. Şifrenizi koda ya
+4:324 dakika 32 saniyeda belgeye yazmayın. Ortam değişkeninde tutun. Paneli de yalnız kendi bilgisayarınıza yani 127001'i açın. A
+4:414 dakika 41 saniyeaçmayın. Proje klasöründe PINI, Back Test, Corpus, Bilgi ve çıktı gibi klasörler var. Belgede tek anlattım.
+4:494 dakika 49 saniyeKontrol listesi iki ortam çalışıyor.
+4:524 dakika 52 saniyeOllama 3 modeli gösteriyor. Veri tabanına bağlanabiliyorsunuz. Sonraki modül veri katmanı. Bütün ölçümler veriye dayanır. Veri yanlışsa en iyi
+5:005 dakikasistemde yanlış görünür. Bu modülde veriyi doğru toplamayı, doğru zaman dilimine çevirmeyi ve geleceği görmeden okumayı öğreneceğiz.
+5:095 dakika 9 saniyeDört konu var. Tablo biçimi, trading view hizası, heyk ve sızıntı testi.
+5:145 dakika 14 saniyeSistem 4 tablo okur. 1, 5, 15 dakikalık ve 1 saatlik mumlar. Her birinde sembol, zaman, açılış, en yüksek, en düşük
+5:235 dakika 23 saniyekapanış ve hacim var. Zaman mumun açılış zamanıdır. Toplayıcı yanlış kapanmış mumları yazar. 10 dakikalık mum borsadan gelmez. 5 dakikalıklardan kurulur.
+5:335 dakika 33 saniyeÖnemli kural şu: Gün içi dilimler her gün saat 00'da UTC'ye göre yeniden başlar. Trading View böyle çalışır.
+5:425 dakika 42 saniyeHesabınız buna uymazsa tablolarınız Trading View ile tutmaz. Ben Trading View'de hakin grafik kullanıyorum.
+5:495 dakika 49 saniyeOlayları hakin mumla hesaplıyoruz.
+5:515 dakika 51 saniyeÖlçümü ise gerçek fiyatla yapıyoruz. Bir tablonuz trading view ile tutmuyorsa ilk soracağınız soru şu: Grafik hakin aşimi.
+6:006 dakikaSon ve en önemli konu sızıntı testi. Veriyi bir noktadan kesin, hesaplayın.
+6:056 dakika 5 saniyeKesimden önceki değerler tam veriyle hesaplananla birebir aynı olmalı. Bir sonuç çok iyi görünüyorsa önce bu testten geçirin. Bizde %80 doğru gösteren bir sonuç bu teste yakalandı.
+6:156 dakika 15 saniyeGeleceği görüyordu. Düzelttikten sonra 8562 olayda fark 0 çıktı. Sistemin ürettiği ve kabul ettiği her pine kodu
+6:246 dakika 24 saniyeaynı iskelette olur. Doğrulayıcı bu iskeleti denetler. Yapay zeka bu iskeletle yazar. Bu modülde o iskeleti öğreniyoruz.
+6:326 dakika 32 saniye4 konu 9 bölüm kurulum kartı erken onay iptal ve paytı tuzakları.
+6:386 dakika 38 saniyeHer kod 9 bölümden oluşur ve sıra sabittir. Başlık ve kurulum kartı, girdiler, göstergeler, rejim filtresi,
+6:456 dakika 45 saniyeerken sinyaller, onay, çıkış ve risk, çizimler ve tablo. En son alarmlar.
+6:516 dakika 51 saniyeBölüm aklanmaz, sırası değişmez. Kurulum kartı 1inci bölümde yorum olarak yazılır. Tetik, en az 3 onay ve her
+6:576 dakika 57 saniyeonayın grubu birleştirme türü, eşik ve risk. Kartta beyan ettiğiniz grubun kodda karşılığı olmalı. Hacim diyorsanız
+7:057 dakika 5 saniyekodda hacim kullanılmalı. Doğrulayıcı bunu arar. Erken sinyal canlıdır. Onaylı sinyal yalnız kapanmış mumda verilir ve alarmlar yalnız onaylı sinyalden
+7:137 dakika 13 saniyekurulur. Her sistemde giriş dilimi kuralı, temassız giriş kapısı, hedef alanı ve benim tarzımda bir tablo olur.
+7:217 dakika 21 saniyeEn sık tuzak şu: Bir ta fonksiyonunu and ifadesinin sağına koymak. Pay 6'da bu çağrı her mumda çalışmaz ve tutarsız
+7:297 dakika 29 saniyesonuç verir. Doğrusu onu ayrı bir satırda hesaplayıp sonra kullanmak.
+7:337 dakika 33 saniyeBelgedeki şablonu açın. doğrulayıcıdan sıfır hatayla geçiyor. Onu değiştirerek kendi sisteminizi yazın.
+7:427 dakika 42 saniyeBir sinyal iyi mi kötü mü? Bunu hissimizle değil tek ve değişmez bir kuralla ölçüyoruz. Adı font 4. İki trader aynı sinyale bakıp biri harika
+7:517 dakika 51 saniyeişlem öteki stop oldu diyebilir. Çünkü farklı yerden girip farklı yerden çıkıyorlar. Sistemleri karşılaştıracaksak hepsini aynı terazide tartmalıyız.
+8:008 dakikaKural basit. Giriş sinyal mumunun kapanışı. Risk yani bir R ATR14'ün 1,5 katı. Stop girişin bir eğer ters tarafı.
+8:108 dakika 10 saniyeBunlar her sistemde aynı. Kimse kendi stopunu seçmiyor. Sonra her yeni mumda tek bir soru soruyoruz. Fiyat önce bize
+8:178 dakika 17 saniyekarşı bireye gitti mi? Gittiyse stop kayıt biter. Burada fiyat stopa yaklaştı ama değmedi. Değmediği sürece işlem
+8:248 dakika 24 saniyeyaşıyor. Stop gelmediyse lehimize gidilen en uzak mesafeyi yazıyoruz. Max R. En çok 80 mum izliyoruz. Hedefleri
+8:328 dakika 32 saniyetahmin etmiyoruz. ölçüyoruz. İşlemlerin %65'i stop gelmeden hangi seviyeye ulaşmış o TP1. %45'i TP2 %25'i TP3.
+8:448 dakika 44 saniyeDoğru işlem stop gelmeden en az bir ağır giden işlemdir. Ama doğru oranı tek başına okunmaz. Önce kıyasa bakarız.
+8:518 dakika 51 saniyeAynı dönemde her mumda long girseydik doğru oranı ne olurdu? Örneğimizde %43,9.
+8:588 dakika 58 saniyeEn güçlü setup'ımız %76. Asıl söz bu farkta. sistemi zamanın ilk %70'inde buluyor. Son %30'unda sınıyoruz. Seçimde
+9:079 dakika 7 saniyeiyi olup kontrolde dağılıyorsa o sistem değil, ezberdir. Farkın şans olup olmadığını Z değeriyle ölçüyoruz.
+9:139 dakika 13 saniyeSeçimde en az 3, kontrolde en az 1,5 istiyoruz.
+9:199 dakika 19 saniyeBu modülde bir istek yaz. Ev stilinde doğrulanmış pine kodu al akışını kuruyoruz. Model yereldir. Hiçbir veri dışarı gitmez. Akış 5 adım. İsteğe en
+9:299 dakika 29 saniyebenzer scriptler arşivden bulunur. Model kural notları, stil özeti ve derslerle kodu yazar. Kesin düzeltmeler uygulanır.
+9:369 dakika 36 saniyeDoğrulayıcı çalışır. Hata varsa model hedefli düzeltme yapar. En sonda kod, rapor ve strateji sürümü kaydedilir.
+9:449 dakika 44 saniyeArşiv yani corpus benim kendi scriptlerim. Dışarıdan gelen kod buraya konmaz. Arama iki yolla yapılır. Kelime kökleriyle ve anlam benzerliğiyle. Stil
+9:539 dakika 53 saniyekılavuzu da arşivden çıkarılır. Böylece model genel değil. benim gibi yazar. Her şey modele bırakılmaz. Ölçülmüş bir sistemin koda çevrilmesinde yaratıcılık
+10:0210 dakika 2 saniyeistemeyiz. Şablon kullanırız. Arama motorunun bulduğu sistemler ve ardışık setuplar modelsiz kesin şablonla payna
+10:0910 dakika 9 saniyeçevrilir. Üslubumu ince ayarla yani Lora ile öğretmeyi denedik. Kod üslubu için işe yaradı ama kuralları öğretemedi.
+10:1710 dakika 17 saniyeKural sınavında sıfır aldı. Bu yüzden üslup bir yerde kurallar başka yerde duruyor. Kuralları dijital ikiz modülünde anlatacağım.
+10:2810 dakika 28 saniyeÜretilen kodu derlemeden önce yerelde denetliyoruz. Kalitesini puanlıyoruz ve en önemlisi benim kararlarımdan öğreniyoruz. Doğrulayıcı kodu çalıştırmaz. Metin olarak denetler.
+10:3810 dakika 38 saniyeBölümler, kurulum kartı, üç grup, erken ve onay sinyalleri, hedef ve tablo, tanımsız değişkenler ve payt altı tuzakları. Bulgu ya hatadır ya uyarıdır.
+10:4710 dakika 47 saniyeHatası olan kod kabul edilmez. Son derleme kontrolü yine Trading View'de yapılır. PSQS kodun mühendislik kalitesini 0'dan 100'e puanlar.
+10:5610 dakika 56 saniyeKarlılığı ölçmez. Kod kalitesi bir kapıdır. Hatasız geçmeyen kod işlem ölçümüne girmez. Öğrenme döngüsü şöyle: üret, doğrula, grafikte gör, karar ver.
+11:0711 dakika 7 saniyeOnaylanan kod altın havuza girer ve sonraki üretimlerde örnek olur.
+11:1111 dakika 11 saniyeReddedilen kodun sebebi yazılır ve ders olur. Sadece onayla butonu var. red butonu olmalı ve sebebini yazabilmem
+11:1811 dakika 18 saniyelazım ki AI öğrensin. Bir kuralı anlatarak da öğretebilirsiniz. Panelin öğret sekmesine yazarsınız. Bilgi notu olur. Notun içine o kuralın koddaki
+11:2711 dakika 27 saniyeizini koyarsanız doğrulayıcı da kuralın kullanılıp kullanılmadığını denetler.
+11:3111 dakika 31 saniyeAltın havuza ise yalnız benim onayladığım kod girer.
+11:3711 dakika 37 saniyeArama motoru yapı taşlarından sistem kombinasyonları kurar. onları bütün markette sınar ve en iyilerini canlı kademelerden geçirir. Her yapı taşı bir
+11:4711 dakika 47 saniyegruba aittir. Fiyat, hacim, zaman, üst zaman dilimi ya da hacim profili. Bazıları tetiktir, bir mumda olur.
+11:5411 dakika 54 saniyeBazıları durumdur, süren bir koşuldur.
+11:5611 dakika 56 saniyeBir kombinasyon, bir tetik en az üç gruptan onay ve zorunlu temassız kapıdan oluşur. Zaman seçim ve kontrol olarak
+12:0312 dakika 3 saniyebölünür. Seçimde iyi çalışan MT'lar seçilir. Skor kontrol döneminden hesaplanır. Kontrolde iyi ama seçimde eksi çıkan sistemin skoru kırılır. Çünkü
+12:1212 dakika 12 saniyeo sonuç büyük olasılıkla o haftanın piyasasından gelir. Sistemden değil.
+12:1712 dakika 17 saniyeBulunan sistem canlıda daralan bir huniden geçer. Önce likit ve hareketli emtiar, sonra sistemin geçmişte çalıştığı emtialar, sonra kurulumu hazır
+12:2612 dakika 26 saniyeolanlar, en sona tetik gelenler. Tetik gelince bir işlem kartı çıkar ve kağıt deftere yazılır. Emir gönderilmez. Kendi
+12:3412 dakika 34 saniyeyapı taşınızı da ekleyebilirsiniz ama dışarıdan gelen hiçbir şey benim onayım olmadan arama motoruna girmez. Atom klasöründeki her dosya onay listesinden geçer.
+12:4612 dakika 46 saniyeArşivimdeki binlerce Pine script'in içindeki sinyal yapılarını çıkarıyoruz ve bunları Trading View'e gerek kalmadan bütün markette birebir hesaplıyoruz. Bu
+12:5512 dakika 55 saniyeiş olay motorunun işi. Brip'te en dış seviyede tanımlanmış doğru ya da yanlış değer üreten değişkene olay diyoruz.
+13:0213 dakika 2 saniyeyeni dip, hacim patlaması, RSI kesişimi gibi her olay rolüne, yönüne ve temasına göre sınıflanır. Arşivden 1656 tekil
+13:1113 dakika 11 saniyeolay çıktı. PAN Yorumlayıcı bu olayların kodunu ayrıştırır ve bütün bunlar için birden hesaplar. TA fonksiyonları Trading View ile aynı tanımla yazıldı.
+13:2013 dakika 20 saniye1427 olayı birebir hesaplayabiliyoruz.
+13:2313 dakika 23 saniyeEn kritik kısım üst zaman dilimi okuması. Kapanmış mum doğru okunur, oluşan mum doğru okunur. Ama geçmişte geleceği gören karmaşık bir okuma
+13:3213 dakika 32 saniyehesaplanmaz. Sonucu güzel gösterse bile bir olay ortalama 12 mdan sık oluşuyorsa o sinyal değil durumdur. Yeni mum açıldı
+13:4013 dakika 40 saniyegibi. Bunları setup'a almıyoruz. Bir sonraki modülde bu olaylardan sıralı setuplar bulacağız.
+13:5013 dakika 50 saniyeTek tek olaylar şanstan ayrışmıyor ama sırayla gelen olaylar ayrışabiliyor.
+13:5413 dakika 54 saniyeSonuçta bunun için yapay zekaya ihtiyacımız yok. Matematiksel olarak kurup bütün olasılıklarını bilgisayar bulabilir. Ölç, sırala, ayrıştır.
+14:0314 dakika 3 saniyeSetup sırayla gelen 2 ila 5 olaydır. Her adım bir öncekinden 1 ila 6 mum sonra gelmeli. 10 dakikalık grafikte 1 saat.
+14:1114 dakika 11 saniyeBurada birinci adım bir RSI sinyali.
+14:1314 dakika 13 saniyeİkincisi 30 dakikalık mumun pozitife Üçüncüsü yeni 4 saatlik mumun açılması. Bilgisayar bütün sıraları dener. Her adımın kendi katkısını
+14:2214 dakika 22 saniyekanıtlaması gerekir. Buna adım lifti diyoruz. 518 MTA'da 2, 3, 4 ve 5li yüz binlerce setup bulundu. Seçimde ve
+14:3114 dakika 31 saniyekontrolde ayrışanlardan en güçlü 300'ü kütüphaneye alındı. En güçlüsü kontrol döneminde %76,1 doğru oranı verdi. 343 işlemde. Kıyas %43,9'du.
+14:4314 dakika 43 saniyeOrtak yapı şu: Giriş sinyali, üst zaman dilimi, teyidi, kırılım ya da yeni mum.
+14:4814 dakika 48 saniyeBu örnek 5 günlük veriden kalıcılığını derin veri ve canlı R defteri gösterecek.
+14:5314 dakika 53 saniyeHer setup modelsiz şablonla Pine koduna çevrilir ve Pine'daki zincir Python modeliyle 600.000 mumda birebir aynı
+15:0115 dakika 1 saniyesonucu verir. Üç bağımsız grubu tutan 70 setup yapay zekaya örnek olarak öğretildi. Mekanik motorda her 10
+15:0915 dakika 9 saniyedakikada bütün marketi tarar, emir göndermez.
+15:1515 dakika 15 saniyeEn çok yükselen ve en çok düşen MT'larda hareketten önce ne oldu? Bu modülde bunu çıkarıyoruz ve bulduğumuz örüntüyü keşiften önceki veride sınıyoruz. Önce
+15:2415 dakika 24 saniyeson 24 saatin en çok yükselen ve düşen 20şer MT'sını alıyoruz. Her birinde hareketin başladığı mumu buluyoruz.
+15:3115 dakika 31 saniyeYükselende tepeden önceki dip, düşende dipten önceki tepe. Sonra arşivdeki bütün olayların bu mumdan önce ve hemen sonra hangi sırayla geldiğine bakıyoruz.
+15:4015 dakika 40 saniyeBurada çok önemli bir ders var. RSI aşırı satım yükselenlerin %65'inde görülüyor. 24 saatin ortalamasıyla kıyaslayınca 4 kat fazla görünüyor. Ama aynı saatte bütün piyasa dip yapmıştı.
+15:5215 dakika 52 saniyeAynı saatteki bütün marketle kıyaslayınca fark 1,5 kata iniyor. Kıyas her zaman aynı koşulda yapılır. Düşenlerde ise net bir silsile çıktı.
+16:0116 dakika 1 saniyeYapı aşağı döner. Hacimle teyit edilmeyen yeni bir tepe gelir. Ardından daha düşük tepe. Sonra aşağı kırılım.
+16:0816 dakika 8 saniyeKırılım sinyalleri aynı saatte marketin %5'inde, düşenlerin %60'ında görülüyor. Bu bir aday örüntüdür. Tek gün 20 MTA.
+16:1616 dakika 16 saniyeBu yüzden onu keşiften önceki günlerde keşfi yaptığımız MTalar'ları çıkararak sınıyoruz. Geçerse setup kütüphanesine
+16:2416 dakika 24 saniyeaday olur. Almaya karar veren yine benim.
+16:2916 dakika 29 saniyeBütün sistemi tek bir yerel panelden görüp yönetiyoruz ve kuralımız net.
+16:3416 dakika 34 saniyeHiçbir şey ben görmeden ve onaylamadan sisteme girmez.
+16:3816 dakika 38 saniyeSistemlerin nasıl çalıştığını grafik üzerinde göremediğim için onay verip vermek konusunda sorun yaşıyorum. Bu yüzden panelde Trading View benzeri bir
+16:4716 dakika 47 saniyegrafik var. Her sinyal, giriş, stop, hedefler ve max ağır çizilir. Yanında en çok yükselen ve düşen 20 MTAN'ın listesi
+16:5516 dakika 55 saniyedurur. Aday bir sistem önce grafikte görülür. Sonra iki yol var. Onaylarsam köprü ile ikinci sisteme gider.
+17:0217 dakika 2 saniyeReddedersem sebebini yazarım. sebep kaydedilir, ders olur ve aynı yapı bir daha önerilmez.
+17:0817 dakika 8 saniyeBenim filtremden geçemeyen bir şey sisteme girmemeli. Dışarıdan gelen pine kodu ERG'de yalnız puanlanır, çalıştırılmaz. Eşiğin altındaki kod bana
+17:1717 dakika 17 saniyebile sunulmaz. Eşiği geçen kodu grafikte görürüm. Sisteme yalnız benim onayımla girer. Nöbetçi 7 gün 24 saat çalışır.
+17:2517 dakika 25 saniyeVeriyi günceller. Yönetim döngüsünü ve kademeyi yürütür. Köprüyü yayınlar. Denetim her bölüme dört soru sorar. Çalışıyor mu? Doğru mu? Veri taze mi?
+17:3417 dakika 34 saniyeAkış sürüyor mu? Panel nöbetçiyi kendiliğinden başlatmaz. Başlatma ve durdurma benim tuşumdur.
+17:4217 dakika 42 saniyeBir sonraki modülde dijital ikizi anlatacağım.
+17:4817 dakika 48 saniyeŞu an sizinle konuşan benim dijital ikizim. Sistemin içinde de bir ikizim var. kurallarımı kendi sözlerimle yapay zekanın her kararına taşıyor. Her kural
+17:5717 dakika 57 saniyealtı parçadan oluşur. Benim birebir sözüm, kuralın tanımı, nedeni, sistemde nerede uygulandığı, yanlış davranış
+18:0418 dakika 4 saniyeörnekleri ve sınav soruları. Sözler düzeltilmez, uydurulmaz. Şu an 44 kural var. Bir soru geldiğinde seçici en ilgili üç kuralı bulur ve modele verir.
+18:1318 dakika 13 saniyeKuralları ince ayarla öğretmek işe yaramamıştı. Bu yöntemle seçici doğru kuralı büyük çoğunlukla buluyor. Altın
+18:1918 dakika 19 saniyesınavdan 69'da 69 geçiyor. Yeni bir kural söylediğimde sözüm birebir alınır.
+18:2518 dakika 25 saniyeKural ve sınav sorusu yazılır. Paket yeniden üretilir ve bütün sınavlar geçmeden kabul edilmez.
+18:3418 dakika 34 saniyeSistemi günlük çalıştırırken iki şey önemli. Güvenli değişiklik yapmak ve sorunları hızlı çözmek. Sistemin iki kurulumu var. Asıl canlı çalışan sistem.
+18:4418 dakika 44 saniyeKopya her değişikliğin önce denendiği yer. Bir değişiklik kopyada sınanır. Ben senkronize et deyince asıla taşınır.
+18:5118 dakika 51 saniyeKuruluma özel ayarlar ayrı bir yerel ayar dosyasına yazılır. O dosya asıla taşınmaz. Güvenlik kuralları: panel yalnız kendi bilgisayarınıza açık.
+19:0019 dakikaŞifreler koda yazılmaz. Veri alt okunur, emir gönderilmez. Dışarıdan gelen kod karantinada. Süreçleri başlatma ve
+19:0719 dakika 7 saniyedurdurma kararı sahibinde. Sık sorunlardan biri. Veri tabanı açık ama tablolar boş. Aynı porta başka boş bir
+19:1519 dakika 15 saniyeveri tabanı bağlanmış olabilir. Hangi sürecin portu dinlediğine bakın. Bir diğeri, bir sonuç trading view ile tutmuyor. Önce moon tipine ve gün başı
+19:2319 dakika 23 saniyehizasına bakın. Sonuç çok iyiyse önce sızıntı testi. Her gün beş şeye bakın.
+19:2919 dakika 29 saniyeSistem sağlığı, nöbetçinin son turu, verinin tazeliği, kararımı bekleyen öneriler ve dünkü R defteri.
+19:3519 dakika 35 saniyeÖğrendiklerinizi kalıcı yapan şey alıştırmalar. Her modülün bir alıştırması, bir teslimi ve bir başarı ölçütü var. Ölçütü geçmeyen alıştırma
+19:4419 dakika 44 saniyetamamlanmış sayılmaz. Bitirme projesi bir piyasa davranışını baştan sona sisteme dönüştürmek. Örüntüyü bulun.
+19:5119 dakika 51 saniyeKeşif öncesi veride sınayın. Payna çevirin. Grafikte gösterip onaya sunun. Bir hafta ar defteri tutun.
+19:5819 dakika 58 saniyeDeğerlendirmede sonucun iyi olması değil yöntemin doğru olması puanlanır. Sızıntı yok. Kıyas doğru. Seçim ve kontrol ayrı.
+20:0620 dakika 6 saniyeRapor dürüst. Karar insanda. Son belgede eğitim boyunca geçen bütün terimler, formüller ve dosyaların haritası var.
+20:1320 dakika 13 saniyeTakıldığınız her yerde oraya dönün.
+20:1620 dakika 16 saniyeSıfırdan başladık. Kuralları, veriyi, pine stilini, ölçümü, üretimi, aramayı, olayları, setupları ve paneli birlikte
+20:2420 dakika 24 saniyekurduk. Unutmayın, sayıyı kod hesaplar, karar insanda kalır. Başarılar dilerim. Yeah.
+
